@@ -1,7 +1,15 @@
 package com.alexd.dailypulsemultiplatform
 
-class JsPlatform: Platform {
-    override val name: String = "Web with Kotlin/JS"
-}
+actual class Platform {
+    actual val osName: String
+        get() = TODO("Not yet implemented")
+    actual val osVersion: String
+        get() = TODO("Not yet implemented")
+    actual val deviceModel: String
+        get() = TODO("Not yet implemented")
+    actual val density: Int
+        get() = TODO("Not yet implemented")
 
-actual fun getPlatform(): Platform = JsPlatform()
+    actual fun logSystemInfo() {
+    }
+}
