@@ -41,6 +41,14 @@ kotlin {
         commonMain.dependencies {
             // put your Multiplatform dependencies here
         }
+
+
+        val androidMain by getting {
+            dependencies {
+                implementation(libs.androidx.lifecycle.viewmodel.ktx)
+            }
+        }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
