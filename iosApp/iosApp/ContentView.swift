@@ -5,15 +5,7 @@ struct ContentView: View {
     @State private var showContent = false
     var body: some View {
         VStack {
-            Button("Click me!") {
-                withAnimation {
-                    showContent = !showContent
-                }
-            }
-
-            if showContent {
-                AboutScreen()
-            }
+            ArticlesScreen(viewModel: .init())
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding()

@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
+    id("co.touchlab.skie") version "0.10.6"
 }
 
 kotlin {
@@ -26,7 +27,7 @@ kotlin {
     }
     
     jvm()
-    
+
     js {
         outputModuleName = "shared"
         browser()

@@ -95,14 +95,14 @@ fun ArticleItemView(article: Article) {
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = article.title,
+            text = article.titleText,
             style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = article.description)
+        Text(text = article.descriptionText)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = article.date,
+            text = article.dateText,
             style = TextStyle(color = Color.Gray),
             modifier = Modifier.align(Alignment.End)
         )
