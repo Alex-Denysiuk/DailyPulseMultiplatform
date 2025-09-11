@@ -18,14 +18,13 @@ class MainActivity : ComponentActivity() {
         val articlesViewModel: ArticlesViewModel by viewModels()
 
         setContent {
-            ArticlesScreen(onAboutButtonClick = { },
-                articlesViewModel = articlesViewModel )
+            AppScaffold(articlesViewModel = articlesViewModel )
         }
     }
 }
 
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    AboutScreen()
-}
+//@Preview
+//@Composable
+//fun AppAndroidPreview() {
+//    AboutScreen()
+//}
