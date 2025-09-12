@@ -33,11 +33,12 @@ import androidx.compose.ui.unit.sp
 import com.alexd.dailypulsemultiplatform.acticles.Article
 import com.alexd.dailypulsemultiplatform.acticles.ArticlesViewModel
 import coil.compose.AsyncImage
+import org.koin.androidx.compose.getViewModel
 
 @Composable
 fun ArticlesScreen(
     onAboutButtonClick: () -> Unit,
-    articlesViewModel: ArticlesViewModel,
+    articlesViewModel: ArticlesViewModel = getViewModel()
 ) {
     val articlesState = articlesViewModel.articlesStateFlow.collectAsState()
 

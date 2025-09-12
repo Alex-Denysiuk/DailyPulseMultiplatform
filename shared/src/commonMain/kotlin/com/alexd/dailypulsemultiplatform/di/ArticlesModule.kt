@@ -16,6 +16,6 @@ val articleModule = module {
     }
 
     single<ArticlesViewModel> {
-        ArticlesViewModel()
+        ArticlesViewModel(get())
     }
 }
