@@ -85,3 +85,11 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 }
+
+sqldelight {
+    databases {
+        create(name = "DailyPulseDatabase") {
+            packageName.set("alexd.dailypulsemultiplatform.db")
+        }
+    }
+}
