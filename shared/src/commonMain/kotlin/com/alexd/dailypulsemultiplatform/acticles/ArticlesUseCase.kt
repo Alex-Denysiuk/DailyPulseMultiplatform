@@ -2,15 +2,15 @@ package com.alexd.dailypulsemultiplatform.acticles
 
 import kotlinx.datetime.*
 import kotlin.math.abs
-import com.alexd.dailypulsemultiplatform.service.ArticlesService
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
+import com.alexd.dailypulsemultiplatform.ArticlesRepository
 
-class ArticlesUseCase(private val service: ArticlesService) {
+class ArticlesUseCase(private val repo: ArticlesRepository) {
 
     suspend fun getArticles(): List<Article> {
-        val articles = service.fetchArticles()
+        val articles = repo.getArticles(false)
         return mapArticles(articles)
     }
 
