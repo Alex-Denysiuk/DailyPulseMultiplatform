@@ -68,6 +68,13 @@ kotlin {
             }
         }
 
+        val jvmMain by getting {
+            dependencies {
+                // SQLDelight JDBC driver for JVM
+                implementation(libs.sql.jdbc.driver)
+            }
+        }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }

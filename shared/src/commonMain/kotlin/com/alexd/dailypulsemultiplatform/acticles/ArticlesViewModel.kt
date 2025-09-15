@@ -17,9 +17,10 @@ class ArticlesViewModel(
         getArticles()
     }
 
-    private fun getArticles() {
+    public fun getArticles(forceFetch: Boolean = false) {
         scope.launch {
-            val fetchedArticles = articlesUseCase.getArticles()
+            articlesState.emit(ArticlesState(loading = true, articles = articlesState.value.articles))
+            val fetchedArticles = articlesUseCase.getArticles(forceFetch)
 
             articlesState.emit(ArticlesState(articles = fetchedArticles))
         }

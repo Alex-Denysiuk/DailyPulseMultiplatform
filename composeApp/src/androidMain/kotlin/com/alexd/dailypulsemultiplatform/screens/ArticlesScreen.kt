@@ -34,6 +34,8 @@ import com.alexd.dailypulsemultiplatform.acticles.Article
 import com.alexd.dailypulsemultiplatform.acticles.ArticlesViewModel
 import coil.compose.AsyncImage
 import org.koin.androidx.compose.getViewModel
+import com.google.accompanist.swiperefresh.SwipeRefresh
+import com.google.accompanist.swiperefresh.SwipeRefreshState
 
 @Composable
 fun ArticlesScreen(
@@ -45,12 +47,10 @@ fun ArticlesScreen(
     Column {
         AppBar(onAboutButtonClick)
 
-        if (articlesState.value.loading)
-            Loader()
         if (articlesState.value.error != null)
             ErrorMessage(articlesState.value.error!!)
         if (articlesState.value.articles.isNotEmpty())
-            ArticlesListView(articlesState.value.articles)
+            ArticlesListView(articlesViewModel)
     }
 }
 
@@ -73,11 +73,15 @@ private fun AppBar(
 }
 
 @Composable
-fun ArticlesListView(articles: List<Article>) {
+fun ArticlesListView(viewModel: ArticlesViewModel) {
 
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
-        items(articles) { article ->
-            ArticleItemView(article = article)
+    SwipeRefresh(
+        state = SwipeRefreshState(viewModel.articlesStateFlow.value.loading),
+        onRefresh = { viewModel.getArticles(true) }) {
+        LazyColumn(modifier = Modifier.fillMaxSize()) {
+            items(viewModel.articlesStateFlow.value.articles) { article ->
+                ArticleItemView(article = article)
+            }
         }
     }
 }
@@ -110,21 +114,6 @@ fun ArticleItemView(article: Article) {
         Spacer(modifier = Modifier.height(4.dp))
     }
 }
-
-@Composable
-fun Loader() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        CircularProgressIndicator(
-            modifier = Modifier.width(64.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            trackColor = MaterialTheme.colorScheme.secondary,
-        )
-    }
-}
-
 @Composable
 fun ErrorMessage(message: String) {
     Box(

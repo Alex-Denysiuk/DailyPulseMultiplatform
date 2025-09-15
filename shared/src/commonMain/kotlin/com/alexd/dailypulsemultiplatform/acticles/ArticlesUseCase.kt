@@ -9,8 +9,8 @@ import com.alexd.dailypulsemultiplatform.ArticlesRepository
 
 class ArticlesUseCase(private val repo: ArticlesRepository) {
 
-    suspend fun getArticles(): List<Article> {
-        val articles = repo.getArticles(false)
+    suspend fun getArticles(forceFetch: Boolean): List<Article> {
+        val articles = repo.getArticles(forceFetch)
         return mapArticles(articles)
     }
 
