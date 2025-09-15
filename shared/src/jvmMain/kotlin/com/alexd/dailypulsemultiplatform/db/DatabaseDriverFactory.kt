@@ -1,14 +1,13 @@
 package com.alexd.dailypulsemultiplatform.db
 
-//import app.cash.sqldelight.db.SqlDriver
-//import com.squareup.sqldelight.jdbc.driver.JdbcSqliteDriver
-//import com.alexd.dailypulsemultiplatform.MyDatabase // Замініть на ваш згенерований клас бази даних
-//
-//actual class DatabaseDriverFactory {
-//    actual fun createDriver(): SqlDriver {
-//        // Створюємо вбудовану SQLite базу даних в пам'яті (можна змінити на файл, якщо потрібно)
-//        val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
-//        MyDatabase.Schema.create(driver)  // Ініціалізація схеми бази даних (створення таблиць)
-//        return driver
-//    }
-//}
+import app.cash.sqldelight.db.SqlDriver
+import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import alexd.dailypulsemultiplatform.db.DailyPulseDatabase
+
+@Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
+actual class DatabaseDriverFactory {
+    actual fun createDriver(): SqlDriver {
+        return JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
+//            .also { DailyPulseDatabase.Schema.create(it) }
+    }
+}
