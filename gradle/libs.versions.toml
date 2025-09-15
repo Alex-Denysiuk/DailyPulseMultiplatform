@@ -21,7 +21,7 @@ lifecycleViewmodelKtx = "2.9.3"
 logback = "1.5.18"
 kotlinxCoroutinesCore = "1.7.3"
 kotlinxDatetime = "0.7.0"
-koin = "3.4.3"
+koin = "4.1.1"
 sqlDelight = "2.0.0"
 
 [libraries]
