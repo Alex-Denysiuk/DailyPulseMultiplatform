@@ -74,7 +74,7 @@ struct AppBar: View {
 }
 
 struct ArticleItemView: View {
-    var article: Article
+    var article: Article_
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -91,7 +91,7 @@ struct ArticleItemView: View {
                     }
                 }
             }
-            Text(article.descriptionText)
+            Text(article.titleText)
                 .font(.title)
                 .fontWeight(.bold)
             Text(article.descriptionText)
